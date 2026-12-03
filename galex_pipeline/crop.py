@@ -7,13 +7,13 @@ from astropy.coordinates import SkyCoord
 from astropy.nddata.utils import Cutout2D, NoOverlapError
 from .io_utils import image_pairs
 
-def crop_band(base_folder, band, ra, dec, crop_size):
+def crop_band(base_folder, band, ra, dec, crop_size, inputs=None):
     folder = Path(base_folder)
     output = folder / "cropped" / band
     output.mkdir(parents=True, exist_ok=True)
     paths = []
     position = SkyCoord(ra, dec, unit="deg")
-    for intensity in image_pairs(folder, band):
+    for intensity in (image_pairs(folder, band) if inputs is None else inputs):
         data, header = fits.getdata(intensity, header=True)
         if data.ndim != 2:
             print(f"Skipping non-2D image: {intensity.name}")
