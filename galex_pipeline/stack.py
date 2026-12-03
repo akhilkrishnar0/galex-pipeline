@@ -43,7 +43,9 @@ def stack_band(crop_folder, band, pairs=None):
     header = WCS(ref).celestial.to_header()
     header["NCOMBINE"] = len(paths)
     header["WGHTTYPE"] = "UNIFORM"
-    header["PIPEVER"] = "0.3.0"
+    header["PIPEVER"] = "0.4.0"
+    for path in paths:
+        header.add_history(f"Input: {Path(path).name}")
     if len(nominal) == len(paths):
         header["TOTEXPT"] = (sum(nominal), "Nominal summed EXPTIME, not spatial exposure")
     header.add_history("Valid intensity images reprojected and averaged; no rrhr maps used.")
